@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Great Vibes', cursive;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #5f0f40, #9a031e, #ff758f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  overflow-x: hidden;
+  transition: background 1s ease;
+}
+
+/* ✨ MAIN CARD */
+.container {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  width: 90%;
+  max-width: 360px;
+  max-height: 85vh;
+  overflow-y: auto;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  animation: fadeIn 1s ease;
+}
+
+/* 💖 HEADINGS */
+h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.message {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* 💎 BUTTON */
+button {
+  padding: 12px 26px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff758f, #ffb3c1);
+  color: white;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(255, 117, 143, 0.5);
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* 💖 YES / NO */
+.choice {
+  margin: 10px;
+  padding: 10px 22px;
+  border-radius: 25px;
+  border: none;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.choice.yes {
+  background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+  color: white;
+  box-shadow: 0 8px 20px rgba(255, 77, 109, 0.5);
+}
+
+.choice.no {
+  background: rgba(255,255,255,0.9);
+  color: #ff4d6d;
+}
+
+/* ❌ WRONG TEXT */
+#wrongMsg {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#wrongMsg.show {
+  opacity: 1;
+}
+
+/* 🌹 IMAGE */
+#surprise img {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 15px auto 0;
+  display: block;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.final-text {
+  margin-top: 12px;
+  font-size: 1.1rem;
+}
+
+/* ✨ ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 SMALL DEVICES */
+@media (max-width: 360px) {
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.2rem; }
+  .message { font-size: 0.95rem; }
+  .container { padding: 22px; }
+}

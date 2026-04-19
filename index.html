@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Anniversary Babe❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- 💖 Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Happy Anniversary Babe🌹</h1>
+    <h2> ❤️Cutieeeee Pieeeeeeee ❤️</h2>
+
+    <p class="message">
+      Happy 2nd anniversary babe ❤️  
+      2 years of happiness, anger, frustration, excitement and standing by each other’s sides despite everything.  
+      Sorry for disturbing you a lot but you’re my only person 🫂  
+      I love you to the moon and back Diya Rani and will always stay by your side ❤️ (even if you don’t need me 😘)
+    </p>
+
+    <!-- ONE CLICK: music + surprise -->
+    <button onclick="playMusic(); showSurprise()">
+      Click for a Surprise 🌹
+    </button>
+
+    <div id="surprise" class="hidden">
+      <img src="image.png" alt="Rose">
+      <p class="final-text" id="typing"></p>
+
+      <!-- 💖 YES / NO -->
+      <div id="choiceBox" class="hidden button-group">
+        <button class="choice yes" onclick="yesAnswer()">Yes ❤️</button>
+        <button class="choice no" id="noBtn">No 💔</button>
+      </div>
+
+      <p id="wrongMsg" class="hidden">❌ Wrong input 😠❤️</p>
+    </div>
+  </div>
+
+  <!-- 🎶 Background Music -->
+  <audio id="bgMusic" preload="auto">
+    <source src="https://cdn.pixabay.com/audio/2022/08/02/audio_884fe92f35.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 💥 RUNNING NO BUTTON SCRIPT -->
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".container");
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton); // mobile support
+
+    function moveButton() {
+      const containerRect = container.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = containerRect.width - btnRect.width - 20;
+      const maxY = containerRect.height - btnRect.height - 20;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
